@@ -1,8 +1,15 @@
-apt-get update -y
-apt-get install -y openssh-server
-service ssh start
-
 ip link set eth0 up
 ip a add 172.23.201.1/24 dev eth0
 ip r add default via 172.23.201.254
-echo nameserver 8.8.8.8 > /etc/resolv.conf
+echo "nameserver 8.8.8.8" > /etc/resolv.conf
+
+apt-get update -y
+apt-get install -y vsftpd
+
+useradd -m ingenieur
+echo "ingenieur:motdepasse" | chpasswd
+
+cp /shared/vsftpd.conf /etc/vsftpd.conf
+
+service vsftpd restart
+service vsftpd status
