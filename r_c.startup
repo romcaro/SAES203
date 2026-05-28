@@ -2,16 +2,18 @@ ip link set eth0 up
 ip link set eth1 up
 
 ip a add 10.0.2.2/24 dev eth0
-ip a add 172.23.198.254/23 dev eth1
+ip a add 172.23.199.254/23 dev eth1
 
 ip r add default via 10.0.2.1
+echo "nameserver 8.8.8.8" > /etc/resolv.conf
 
 
-mkdir -p /etc/dhcp
+apt-get update -y
+apt-get install -y isc-dhcp-server
+
 cp /shared/dhcpd.conf /etc/dhcp/dhcpd.conf
-echo nameserver 8.8.8.8 > /etc/resolv.conf
 
-echo 'INTERFACESv4="eth1" > /etc/default/isc-dhcp-server
+echo 'INTERFACESv4="eth1"' > /etc/default/isc-dhcp-server
 
 service isc-dhcp-server restart
 sleep 2

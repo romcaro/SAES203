@@ -1,3 +1,8 @@
+apt-get update -y
+apt-get install -y apache2
+cp /shared/index.html /var/www/html/index.html
+service apache2 start
+
 ip link set eth0 up
 ip a add 172.23.200.1/24 dev eth0
 ip r add default via 172.23.200.254

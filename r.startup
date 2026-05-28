@@ -10,6 +10,8 @@ ip r add 172.23.196.0/23 via 10.0.1.2
 ip r add 172.23.198.0/23 via 10.0.2.2
 ip r add 172.23.200.0/24 via 10.0.0.2
 ip r add 172.23.201.0/24 via 10.0.0.2
+ip r add default dev eth3
 echo nameserver 8.8.8.8 > /etc/resolv.conf
+
 
 iptables -t nat -A POSTROUTING -o eth3 -j MASQUERADE
